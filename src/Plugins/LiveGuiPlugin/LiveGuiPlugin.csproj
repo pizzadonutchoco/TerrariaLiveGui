@@ -1,0 +1,26 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net8.0</TargetFramework>
+		<Nullable>enable</Nullable>
+		<ImplicitUsings>enable</ImplicitUsings>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <PackageReference Include="Tshock" Version="5.2.0" />
+	  <PackageReference Include="watsonwebsocket" Version="4.1.8" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- Direct physical file injection paths to bypass the broken reference wizard -->
+		<Reference Include="TShockAPI">
+			<HintPath>"C:\Users\Pizza\Desktop\Terraria Server\ServerPlugins\TShockAPI.dll"</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="OTAPI">
+			<HintPath>"C:\Users\Pizza\Desktop\Terraria Server\bin\OTAPI.dll"</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+
+</Project>

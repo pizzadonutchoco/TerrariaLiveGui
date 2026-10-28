@@ -1,0 +1,40 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TerrariaLiveGuiMobile.GeneralPage"
+             Title="⚙ General &amp; Console"
+             BackgroundColor="#252526">
+    <VerticalStackLayout Spacing="10" Padding="12">
+
+        <!-- Server Announcement Bar -->
+        <Frame BackgroundColor="#1E1E1E" BorderColor="#3F3F46" CornerRadius="8">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="SERVER ANNOUNCEMENT" TextColor="#4CC2FF" FontAttributes="Bold" FontSize="12"/>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="4">
+                    <Entry x:Name="TxtBroadcastMsg" Placeholder="Type message to broadcast..." BackgroundColor="#2D2D30" TextColor="White" PlaceholderColor="#8D8D99"/>
+                    <Button Grid.Column="1" Text="📢 Broadcast" Clicked="BtnBroadcast_Clicked" BackgroundColor="#2D2D30" TextColor="White"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Server Maintenance / Shutdown -->
+        <Frame BackgroundColor="#1E1E1E" BorderColor="#3F3F46" CornerRadius="8">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="SERVER MAINTENANCE" TextColor="#4CC2FF" FontAttributes="Bold" FontSize="12"/>
+                <Button Text="🛑 Shutdown Server" Clicked="BtnShutdown_Clicked" BackgroundColor="#3A0D0D" TextColor="#FF5252" FontAttributes="Bold"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Terminal Feed -->
+        <Frame BackgroundColor="#1E1E1E" BorderColor="#3F3F46" CornerRadius="8">
+            <VerticalStackLayout Spacing="8">
+                <Label Text="TERMINAL FEED" TextColor="#4CC2FF" FontAttributes="Bold" FontSize="12"/>
+                <Editor x:Name="TxtTerminalLog" HeightRequest="160" BackgroundColor="#121212" TextColor="#A9FFD8" IsReadOnly="True" FontFamily="Consolas" FontSize="12"/>
+                <Grid ColumnDefinitions="*,100" ColumnSpacing="4">
+                    <Entry x:Name="TxtCmdInput" Placeholder="Type command without leading slash..." BackgroundColor="#2D2D30" TextColor="White" PlaceholderColor="#8D8D99"/>
+                    <Button Grid.Column="1" Text="Send Cmd" Clicked="BtnSendCmd_Clicked" BackgroundColor="#2D2D30" TextColor="White"/>
+                </Grid>
+            </VerticalStackLayout>
+        </Frame>
+
+    </VerticalStackLayout>
+</ContentPage>

@@ -1,0 +1,29 @@
+## Visual Studio & .NET build outputs
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.sln.docstates
+
+## User-specific files
+.vs/
+.idea/
+*.suo
+*.user
+*.userprefs
+
+## Android / MAUI build caches
+*.apk
+*.aab
+*.keystore
+
+## Java / Maven / Gradle (for Minecraft Spigot plugins)
+target/
+.gradle/
+build/
+
+## OS generated files
+.DS_Store
+Thumbs.db

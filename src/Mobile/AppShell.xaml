@@ -1,0 +1,19 @@
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+       xmlns:local="clr-namespace:TerrariaLiveGuiMobile"
+       x:Class="TerrariaLiveGuiMobile.AppShell"
+       Shell.FlyoutBehavior="Disabled">
+
+    <TabBar>
+        <Tab Title="Player">
+            <ShellContent ContentTemplate="{DataTemplate local:MainPage}" />
+        </Tab>
+        <Tab Title="World">
+            <ShellContent ContentTemplate="{DataTemplate local:WorldPage}" />
+        </Tab>
+        <Tab Title="General">
+            <ShellContent ContentTemplate="{DataTemplate local:GeneralPage}" />
+        </Tab>
+    </TabBar>
+
+</Shell>

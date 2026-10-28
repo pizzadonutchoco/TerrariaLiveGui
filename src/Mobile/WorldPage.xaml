@@ -1,0 +1,55 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TerrariaLiveGuiMobile.WorldPage"
+             Title="🌍 World"
+             BackgroundColor="#252526">
+    <ScrollView>
+        <VerticalStackLayout Spacing="10" Padding="12">
+
+            <!-- World Event Triggers -->
+            <Frame BackgroundColor="#1E1E1E" BorderColor="#3F3F46" CornerRadius="8">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="WORLD EVENTS" TextColor="#4CC2FF" FontAttributes="Bold" FontSize="12"/>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                        <Button Text="🔴 Blood Moon" Clicked="BtnBloodMoon_Clicked" BackgroundColor="#2D2D30" TextColor="White"/>
+                        <Button Grid.Column="1" Text="🌘 Solar Eclipse" Clicked="BtnEclipse_Clicked" BackgroundColor="#2D2D30" TextColor="White"/>
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6" Margin="0,4,0,0">
+                        <Picker x:Name="CmbInvasionType" BackgroundColor="#2D2D30" TextColor="White" Title="Select Invasion" TitleColor="#8D8D99"/>
+                        <Button Grid.Column="1" Text="👾 Start Invasion" Clicked="BtnInvade_Clicked" BackgroundColor="#2D2D30" TextColor="White"/>
+                    </Grid>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- World & Weather Management -->
+            <Frame BackgroundColor="#1E1E1E" BorderColor="#3F3F46" CornerRadius="8">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="WORLD CONTROLS &amp; WEATHER" TextColor="#4CC2FF" FontAttributes="Bold" FontSize="12"/>
+
+                    <Label Text="Time Control:" TextColor="#8D8D99" FontSize="11"/>
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                        <Button Text="☀ Set Day" Clicked="BtnDay_Clicked" BackgroundColor="#2D2D30" TextColor="White"/>
+                        <Button Grid.Column="1" Text="🌙 Set Night" Clicked="BtnNight_Clicked" BackgroundColor="#2D2D30" TextColor="White"/>
+                    </Grid>
+
+                    <Label x:Name="TxtTimeVal" Text="Time: 0" TextColor="#8D8D99" FontSize="11" Margin="0,4,0,0"/>
+                    <Slider x:Name="SldTime" Minimum="0" Maximum="54000" ValueChanged="SldTime_ValueChanged"/>
+
+                    <Label Text="Set Exact Time Value:" TextColor="#8D8D99" FontSize="11"/>
+                    <Grid ColumnDefinitions="*,90" ColumnSpacing="4">
+                        <Entry x:Name="TxtCustomTime" Text="0" BackgroundColor="#2D2D30" TextColor="White"/>
+                        <Button Grid.Column="1" Text="Set Time" Clicked="BtnSetCustomTime_Clicked" BackgroundColor="#2D2D30" TextColor="White"/>
+                    </Grid>
+
+                    <Label x:Name="TxtWindVal" Text="Wind Speed: 0.0" TextColor="#8D8D99" FontSize="11" Margin="0,4,0,0"/>
+                    <Slider x:Name="SldWind" Minimum="-0.8" Maximum="0.8" ValueChanged="SldWind_ValueChanged"/>
+
+                    <Label x:Name="TxtRainVal" Text="Rain Level: 0.0" TextColor="#8D8D99" FontSize="11" Margin="0,4,0,0"/>
+                    <Slider x:Name="SldRain" Minimum="0.0" Maximum="1.0" ValueChanged="SldRain_ValueChanged"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

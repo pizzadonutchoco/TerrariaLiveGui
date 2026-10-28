@@ -1,0 +1,72 @@
+﻿<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TerrariaLiveGuiMobile.MainPage"
+             Title="👤 Player"
+             BackgroundColor="#252526">
+    <ScrollView>
+        <VerticalStackLayout Spacing="10" Padding="12">
+
+            <!-- Connection Bar -->
+            <Frame BackgroundColor="#1E1E1E" BorderColor="#3F3F46" CornerRadius="8">
+                <VerticalStackLayout Spacing="6">
+                    <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                        <Label Text="LiveGUI Dashboard" FontSize="16" FontAttributes="Bold" TextColor="#4CC2FF"/>
+                        <Ellipse x:Name="StatusDot" WidthRequest="10" HeightRequest="10" Fill="Red" VerticalOptions="Center"/>
+                        <Label x:Name="TxtStatus" Text="Disconnected" TextColor="#8D8D99" VerticalOptions="Center" FontSize="12"/>
+                    </HorizontalStackLayout>
+                    <Entry x:Name="TxtWsUrl" Text="ws://localhost:8081/" BackgroundColor="#2D2D30" TextColor="White"/>
+                    <Button x:Name="BtnConnect" Text="Connect" Clicked="BtnConnect_Clicked" BackgroundColor="#4CC2FF" TextColor="#252526" FontAttributes="Bold"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Player Management Card -->
+            <Frame BackgroundColor="#1E1E1E" BorderColor="#3F3F46" CornerRadius="8">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="PLAYER MANAGEMENT" TextColor="#4CC2FF" FontAttributes="Bold" FontSize="12"/>
+
+                    <Label Text="Select Online Player:" TextColor="#8D8D99" FontSize="11"/>
+                    <Picker x:Name="CboPlayers" ItemDisplayBinding="{Binding DisplayName}" BackgroundColor="#2D2D30" TextColor="White" Title="Online Players" TitleColor="#8D8D99"/>
+
+                    <Label Text="Quick Actions:" TextColor="#8D8D99" FontSize="11" Margin="0,4,0,0"/>
+                    <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto" ColumnSpacing="6" RowSpacing="6">
+                        <Button Grid.Row="0" Grid.Column="0" Text="☠ Kill" Clicked="BtnKill_Clicked" BackgroundColor="#3A0D0D" TextColor="#FF5252"/>
+                        <Button Grid.Row="0" Grid.Column="1" Text="✋ Slap" Clicked="BtnSlap_Clicked" BackgroundColor="#2D2D30" TextColor="White"/>
+                        <Button Grid.Row="0" Grid.Column="2" Text="❤ Heal" Clicked="BtnHeal_Clicked" BackgroundColor="#2D2D30" TextColor="White"/>
+                        <Button Grid.Row="1" Grid.Column="0" Text="🔇 Mute" Clicked="BtnMute_Clicked" BackgroundColor="#2D2D30" TextColor="White"/>
+                        <Button Grid.Row="1" Grid.Column="1" Text="🚪 Kick" Clicked="BtnKick_Clicked" BackgroundColor="#2D2D30" TextColor="White"/>
+                        <Button Grid.Row="1" Grid.Column="2" Text="⛔ Ban" Clicked="BtnBan_Clicked" BackgroundColor="#3A0D0D" TextColor="#FF1744"/>
+                    </Grid>
+
+                    <Label Text="Give Item to Player:" TextColor="#8D8D99" FontSize="11" Margin="0,4,0,0"/>
+                    <Grid ColumnDefinitions="*,80" ColumnSpacing="4">
+                        <Entry x:Name="TxtItemId" Placeholder="Item Name/ID" BackgroundColor="#2D2D30" TextColor="White" PlaceholderColor="#8D8D99"/>
+                        <Entry x:Name="TxtItemCount" Grid.Column="1" Text="1" BackgroundColor="#2D2D30" TextColor="White"/>
+                    </Grid>
+                    <Button Text="🎁 Give Item" Clicked="BtnGiveItem_Clicked" BackgroundColor="#2D2D30" TextColor="White"/>
+
+                    <Label Text="Apply Buff / Debuff:" TextColor="#8D8D99" FontSize="11" Margin="0,4,0,0"/>
+                    <Entry x:Name="TxtBuffSearch" TextChanged="TxtBuffSearch_TextChanged" Placeholder="Filter buffs..." BackgroundColor="#2D2D30" TextColor="White" PlaceholderColor="#8D8D99"/>
+
+                    <CollectionView x:Name="LstBuffs" HeightRequest="140" BackgroundColor="#121212" SelectionMode="Single">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="40,*,70" Padding="6">
+                                    <Label Text="{Binding ID}" TextColor="White" FontSize="12"/>
+                                    <Label Grid.Column="1" Text="{Binding Name}" TextColor="White" FontSize="12"/>
+                                    <Label Grid.Column="2" Text="{Binding Type}" TextColor="#8D8D99" FontSize="12"/>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+
+                    <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6" Margin="0,4,0,0">
+                        <Entry x:Name="TxtBuffDuration" Text="60" BackgroundColor="#2D2D30" TextColor="White"/>
+                        <Label Grid.Column="1" Text="seconds" VerticalOptions="Center" TextColor="#8D8D99"/>
+                    </Grid>
+                    <Button Text="✨ Apply Selected Buff" Clicked="BtnBuff_Clicked" BackgroundColor="#2D2D30" TextColor="White"/>
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

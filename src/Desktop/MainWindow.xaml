@@ -1,0 +1,58 @@
+﻿<Window x:Class="TerrariaLiveGuiApp.MainWindow"
+        xmlns="http://microsoft.com"
+        xmlns:x="http://microsoft.com"
+        Title="Terraria Live TShock Dashboard" Height="700" Width="1100" Background="#1E1E1E">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="7*"/>
+            <!-- Map View Area -->
+            <ColumnDefinition Width="3*"/>
+            <!-- Controls Panel Area -->
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT SIDE: Live Map Interaction -->
+        <Border Grid.Column="0" BorderBrush="#333" BorderThickness="2" Margin="10" Background="#111">
+            <Grid>
+                <!-- A scalable Canvas where we render players and let you click blocks -->
+                <Canvas x:Name="MapCanvas" Background="#0A0A10" ClipToBounds="True"
+                        MouseDown="MapCanvas_MouseDown"/>
+                <TextBlock Text="Live World Map (Click to Place/Break)" Foreground="#555" Margin="10" VerticalAlignment="Top"/>
+                <TextBlock x:Name="StatusText" Text="Connecting to TShock..." Foreground="Orange" Margin="10" VerticalAlignment="Bottom" HorizontalAlignment="Right"/>
+            </Grid>
+        </Border>
+
+        <!-- RIGHT SIDE: Control Dashboard -->
+        <StackPanel Grid.Column="1" Margin="10">
+            <!-- World Settings Module -->
+            <TextBlock Text="World Settings" Foreground="White" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+            <TextBlock Text="Time of Day Slider" Foreground="LightGray"/>
+            <Slider x:Name="TimeSlider" Minimum="0" Maximum="54000" Value="27000" Margin="0,5,0,15" ValueChanged="TimeSlider_ValueChanged"/>
+
+            <CheckBox x:Name="RainToggle" Content="Enable Raining Status" Foreground="White" Margin="0,0,0,10" Checked="RainToggle_Checked" Unchecked="RainToggle_Unchecked"/>
+            <CheckBox x:Name="HardmodeToggle" Content="Enable Hardmode World" Foreground="White" Margin="0,0,0,20" Checked="HardmodeToggle_Checked" Unchecked="HardmodeToggle_Unchecked"/>
+
+            <!-- Item / Buff Direct Management -->
+            <TextBlock Text="Player and Inventory Management" Foreground="White" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+
+            <UniformGrid Columns="2" Margin="0,0,0,20">
+                <Button Content="Give Zenith Item" Click="GiveZenith_Click" Margin="2" Height="30" Background="#2D2D30" Foreground="White"/>
+                <Button Content="Give Max Buffs" Click="GiveBuff_Click" Margin="2" Height="30" Background="#2D2D30" Foreground="White"/>
+            </UniformGrid>
+
+            <!-- Terminal Logging/Execution Feed -->
+            <TextBlock Text="Live Server Terminal Log" Foreground="White" FontSize="16" FontWeight="Bold" Margin="0,0,0,5"/>
+            <TextBox x:Name="TerminalLog" Height="220" IsReadOnly="True" VerticalScrollBarVisibility="Auto" 
+                     Background="Black" Foreground="LightGreen" FontFamily="Consolas" TextWrapping="Wrap" Margin="0,0,0,5"/>
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBox x:Name="TerminalInput" Height="30" Background="#2D2D30" Foreground="White" VerticalContentAlignment="Center" KeyDown="TerminalInput_KeyDown"/>
+                <Button Grid.Column="1" Content="Send" Click="SendCmd_Click" Width="60" Margin="5,0,0,0" Background="#007ACC" Foreground="White"/>
+            </Grid>
+        </StackPanel>
+    </Grid>
+</Window>
