@@ -8,15 +8,19 @@ on:
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: write # Grants permission to create GitHub releases and upload assets
 
     steps:
     - name: Checkout Source Code
       uses: actions/checkout@v4
 
-    - name: Setup .NET SDK
+    - name: Setup .NET SDKs
       uses: actions/setup-dotnet@v4
       with:
-        dotnet-version: '9.0.x' # Adjust to match your .NET version (e.g., 8.0.x or 9.0.x)
+        dotnet-version: |
+          8.0.x
+          9.0.x
 
     - name: Install MAUI Workloads
       run: dotnet workload install maui
@@ -42,7 +46,7 @@ jobs:
       with:
         files: |
           src/Mobile/bin/Release/net9.0-android/*-Signed.apk
-          src/Desktop/bin/Release/net9.0-windows/publish/*
+          src/Desktop/bin/Release/net9.0-windows/**/*
           src/Plugins/LiveGuiPlugin/bin/Release/**/*.dll
           src/Plugins/LGCmds/bin/Release/**/*.dll
       env:
