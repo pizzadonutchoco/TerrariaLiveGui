@@ -1,0 +1,49 @@
+name: Build and Release Ecosystem
+
+on:
+  push:
+    tags:
+      - 'v*' # Triggers whenever you push a tag like v1.0.0, v1.0.1, etc.
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '9.0.x' # Adjust to match your .NET version (e.g., 8.0.x or 9.0.x)
+
+    - name: Install MAUI Workloads
+      run: dotnet workload install maui
+
+    - name: Build Mobile App (Android APK)
+      run: |
+        dotnet publish src/Mobile/TerrariaLiveGuiMobile.csproj -c Release -f net9.0-android -p:AndroidKeyStore=false
+
+    - name: Build Desktop App
+      run: |
+        dotnet publish src/Desktop/TerrariaLiveGuiApp.csproj -c Release
+
+    - name: Build TShock Terraria Plugin
+      run: |
+        dotnet publish src/Plugins/LiveGuiPlugin/LiveGuiPlugin.csproj -c Release
+
+    - name: Build Commands Plugin
+      run: |
+        dotnet publish src/Plugins/LGCmds/LGCmds.csproj -c Release
+
+    - name: Create GitHub Release and Upload Binaries
+      uses: softprops/action-gh-release@v1
+      with:
+        files: |
+          src/Mobile/bin/Release/net9.0-android/*-Signed.apk
+          src/Desktop/bin/Release/net9.0-windows/publish/*
+          src/Plugins/LiveGuiPlugin/bin/Release/**/*.dll
+          src/Plugins/LGCmds/bin/Release/**/*.dll
+      env:
+        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
