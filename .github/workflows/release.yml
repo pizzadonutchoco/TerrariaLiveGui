@@ -33,6 +33,10 @@ jobs:
       run: |
         dotnet publish src/Desktop/TerrariaLiveGuiApp.csproj -c Release
 
+    - name: Archive Desktop App into Zip
+      run: |
+        Compress-Archive -Path src/Desktop/bin/Release/net9.0-windows/* -DestinationPath desktop-windows-release.zip
+
     - name: Build TShock Terraria Plugin
       run: |
         dotnet publish src/Plugins/LiveGuiPlugin/LiveGuiPlugin.csproj -c Release
@@ -46,7 +50,7 @@ jobs:
       with:
         files: |
           src/Mobile/bin/Release/net9.0-android/*-Signed.apk
-          src/Desktop/bin/Release/net9.0-windows/**/*
+          desktop-windows-release.zip
           src/Plugins/LiveGuiPlugin/bin/Release/**/*.dll
           src/Plugins/LGCmds/bin/Release/**/*.dll
       env:
