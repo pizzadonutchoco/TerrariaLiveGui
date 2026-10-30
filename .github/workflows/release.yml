@@ -1,4 +1,4 @@
-name: Build and Release Ecosystem
+Name: Build and Release Ecosystem
 
 on:
   push:
@@ -41,11 +41,16 @@ jobs:
       run: |
         dotnet publish src/Plugins/LGCmds/LGCmds.csproj -c Release -o ./publish/plugin-lgcmds
 
+    - name: Rename APK for Release
+      run: |
+        mkdir -p publish/mobile-final
+        cp publish/mobile/*-Signed.apk publish/mobile-final/TerrariaLiveGuiMobile.apk
+
     - name: Create GitHub Release and Upload Binaries
       uses: softprops/action-gh-release@v1
       with:
         files: |
-          publish/mobile/*-Signed.apk
+          publish/mobile-final/TerrariaLiveGuiMobile.apk
           publish/desktop/TerrariaLiveGuiApp.exe
           publish/plugin-livegui/LiveGuiPlugin.dll
           publish/plugin-lgcmds/LGCmds.dll
