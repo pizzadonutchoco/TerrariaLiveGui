@@ -1,4 +1,4 @@
-Name: Build and Release Ecosystem
+name: Build and Release Ecosystem
 
 on:
   push:
@@ -42,6 +42,7 @@ jobs:
         dotnet publish src/Plugins/LGCmds/LGCmds.csproj -c Release -o ./publish/plugin-lgcmds
 
     - name: Rename APK for Release
+      shell: bash
       run: |
         mkdir -p publish/mobile-final
         cp publish/mobile/*-Signed.apk publish/mobile-final/TerrariaLiveGuiMobile.apk
