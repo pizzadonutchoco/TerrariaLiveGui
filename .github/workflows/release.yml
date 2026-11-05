@@ -27,27 +27,33 @@ jobs:
 
     - name: Build Mobile App (Android APK)
       run: |
-        dotnet publish src/Mobile/TerrariaLiveGuiMobile.csproj -c Release -f net9.0-android -p:AndroidKeyStore=false
+        dotnet publish src/Mobile/TerrariaLiveGuiMobile.csproj -c Release -f net9.0-android -p:AndroidKeyStore=false -o ./publish/mobile
 
-    - name: Build Desktop App
+    - name: Build Desktop App (Self-Contained .exe)
       run: |
-        dotnet publish src/Desktop/TerrariaLiveGuiApp.csproj -c Release
+        dotnet publish src/Desktop/TerrariaLiveGuiApp.csproj -c Release -p:PublishSingleFile=true --self-contained true -r win-x64 -o ./publish/desktop
 
     - name: Build TShock Terraria Plugin
       run: |
-        dotnet publish src/Plugins/LiveGuiPlugin/LiveGuiPlugin.csproj -c Release
+        dotnet publish src/Plugins/LiveGuiPlugin/LiveGuiPlugin.csproj -c Release -o ./publish/plugin-livegui
 
     - name: Build Commands Plugin
       run: |
-        dotnet publish src/Plugins/LGCmds/LGCmds.csproj -c Release
+        dotnet publish src/Plugins/LGCmds/LGCmds.csproj -c Release -o ./publish/plugin-lgcmds
+
+    - name: Rename APK for Release
+      shell: bash
+      run: |
+        mkdir -p publish/mobile-final
+        cp publish/mobile/*-Signed.apk publish/mobile-final/TerrariaLiveGuiMobile.apk
 
     - name: Create GitHub Release and Upload Binaries
       uses: softprops/action-gh-release@v1
       with:
         files: |
-          src/Mobile/bin/Release/net9.0-android/*-Signed.apk
-          src/Desktop/bin/Release/net9.0-windows/**/*
-          src/Plugins/LiveGuiPlugin/bin/Release/**/*.dll
-          src/Plugins/LGCmds/bin/Release/**/*.dll
+          publish/mobile-final/TerrariaLiveGuiMobile.apk
+          publish/desktop/TerrariaLiveGuiApp.exe
+          publish/plugin-livegui/LiveGuiPlugin.dll
+          publish/plugin-lgcmds/LGCmds.dll
       env:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
