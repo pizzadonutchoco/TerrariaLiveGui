@@ -3,13 +3,13 @@ name: Build and Release Ecosystem
 on:
   push:
     tags:
-      - 'v*' # Triggers whenever you push a tag like v1.0.0, v1.0.1, etc.
+      - 'v*'
 
 jobs:
   build:
     runs-on: windows-latest
     permissions:
-      contents: write # Grants permission to create GitHub releases and upload assets
+      contents: write
 
     steps:
     - name: Checkout Source Code
