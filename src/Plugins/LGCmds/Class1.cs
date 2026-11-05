@@ -1,4 +1,5 @@
 ﻿using Terraria;
+using Terraria.ID;
 using TerrariaApi.Server;
 using TShockAPI;
 using Microsoft.Xna.Framework;
@@ -10,9 +11,12 @@ public class Class1 : TerrariaPlugin
 {
     public override string Name => "LGCmds";
     public override string Author => "Your Name";
-    public override string Description => "Adds event management, player healing, and fun utility commands.";
+    public override string Description => "Adds event management, player healing, utility, and Journey Mode commands.";
     public override Version Version => new Version(1, 0, 0);
-
+   
+    private Dictionary<int, Point> _pos1 = new();
+    private Dictionary<int, Point> _pos2 = new();
+    
     public Class1(Main game) : base(game) { }
 
     public override void Initialize()
@@ -50,6 +54,13 @@ public class Class1 : TerrariaPlugin
             "customplugin.fun",
             LaunchCommand,
             "launch", "rocket"
+        ));
+
+        // 6. Command to research all items in Journey Mode
+        Commands.ChatCommands.Add(new Command(
+            "customplugin.admin",
+            ResearchAllCommand,
+            "researchall", "unlockall"
         ));
     }
 
@@ -115,7 +126,6 @@ public class Class1 : TerrariaPlugin
         {
             Main.bloodMoon = !Main.bloodMoon;
 
-            // Use WorldInfo here
             TSPlayer.All.SendData(PacketTypes.WorldInfo);
 
             if (Main.bloodMoon)
@@ -144,7 +154,6 @@ public class Class1 : TerrariaPlugin
         {
             Main.eclipse = !Main.eclipse;
 
-            // Use WorldInfo here
             TSPlayer.All.SendData(PacketTypes.WorldInfo);
 
             if (Main.eclipse)
@@ -233,5 +242,114 @@ public class Class1 : TerrariaPlugin
         player.SendSuccessMessage($"Launched {target.Name} into space!");
     }
 
+    private void ResearchAllCommand(CommandArgs args)
+    {
+        TSPlayer player = args.Player;
+
+        if (!player.RealPlayer)
+        {
+            player.SendErrorMessage("Console cannot use this command.");
+            return;
+        }
+
+        if (!Main.CreativeMenu.Enabled)
+        {
+            player.SendErrorMessage("This world is not in Journey Mode!");
+            return;
+        }
+
+        for (int itemId = 1; itemId < ItemID.Count; itemId++)
+        {
+            int maxNeeded = Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[itemId];
+            if (maxNeeded > 0)
+            {
+                player.TPlayer.creativeTracker.ItemSacrifices.RegisterItemSacrifice(itemId, maxNeeded);
+            }
+        }
+
+        TSPlayer.All.SendData(PacketTypes.PlayerInfo, "", player.Index);
+        player.SendSuccessMessage("Successfully researched all items in Journey Mode!");
+    }
+
+    private void Pos1Command(CommandArgs args)
+    {
+        TSPlayer player = args.Player;
+        if (!player.RealPlayer) return;
+
+        // Grab the player's current tile coordinates
+        _pos1[player.Index] = new Point(player.TileX, player.TileY);
+        player.SendSuccessMessage($"Position 1 set to: ({player.TileX}, {player.TileY})");
+    }
+
+    private void Pos2Command(CommandArgs args)
+    {
+        TSPlayer player = args.Player;
+        if (!player.RealPlayer) return;
+
+        // Grab the player's current tile coordinates
+        _pos2[player.Index] = new Point(player.TileX, player.TileY);
+        player.SendSuccessMessage($"Position 2 set to: ({player.TileX}, {player.TileY})");
+    }
+
+    private void SetCommand(CommandArgs args)
+    {
+        TSPlayer player = args.Player;
+        if (!player.RealPlayer) return;
+
+        if (!_pos1.ContainsKey(player.Index) || !_pos2.ContainsKey(player.Index))
+        {
+            player.SendErrorMessage("You must set both positions first using /pos1 and /pos2!");
+            return;
+        }
+
+        if (args.Parameters.Count == 0 || !ushort.TryParse(args.Parameters.First(), out ushort tileId))
+        {
+            player.SendErrorMessage("Syntax: /set <tileId>");
+            return;
+        }
+
+        Point p1 = _pos1[player.Index];
+        Point p2 = _pos2[player.Index];
+
+        int minX = Math.Min(p1.X, p2.X);
+        int maxX = Math.Max(p1.X, p2.X);
+        int minY = Math.Min(p1.Y, p2.Y);
+        int maxY = Math.Max(p1.Y, p2.Y);
+
+        int width = (maxX - minX) + 1;
+        int height = (maxY - minY) + 1;
+        int totalBlocks = width * height;
+        int maxAllowedBlocks = 15000;
+
+        if (totalBlocks > maxAllowedBlocks)
+        {
+            player.SendErrorMessage($"Selection is too large! ({totalBlocks} blocks). Maximum allowed is {maxAllowedBlocks}.");
+            return;
+        }
+
+        int changed = 0;
+        for (int x = minX; x <= maxX; x++)
+        {
+            for (int y = minY; y <= maxY; y++)
+            {
+                if (WorldGen.InWorld(x, y))
+                {
+                    if (Main.tile[x, y] == null)
+                    {
+                        Main.tile[x, y] = new Terraria.Tile();
+                    }
+
+                    Main.tile[x, y].active(true);
+                    Main.tile[x, y].type = tileId;
+                    changed++;
+                }
+            }
+        }
+
+        // Fix: SendTileSquare takes top-left X, top-left Y, and square size
+        int squareSize = Math.Max(width, height);
+        TSPlayer.All.SendTileSquare(minX, minY, squareSize);
+        player.SendSuccessMessage($"Successfully filled {changed} blocks with tile ID {tileId}!");
+    }
     #endregion
 }
