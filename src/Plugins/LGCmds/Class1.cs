@@ -13,10 +13,10 @@ public class Class1 : TerrariaPlugin
     public override string Author => "Your Name";
     public override string Description => "Adds event management, player healing, utility, and Journey Mode commands.";
     public override Version Version => new Version(1, 0, 0);
-   
+
     private Dictionary<int, Point> _pos1 = new();
     private Dictionary<int, Point> _pos2 = new();
-    
+
     public Class1(Main game) : base(game) { }
 
     public override void Initialize()
@@ -62,6 +62,11 @@ public class Class1 : TerrariaPlugin
             ResearchAllCommand,
             "researchall", "unlockall"
         ));
+
+        // 7. WorldEdit Lite Commands (Added here so they work!)
+        Commands.ChatCommands.Add(new Command("customplugin.admin", Pos1Command, "pos1"));
+        Commands.ChatCommands.Add(new Command("customplugin.admin", Pos2Command, "pos2"));
+        Commands.ChatCommands.Add(new Command("customplugin.admin", SetCommand, "set"));
     }
 
     protected override void Dispose(bool disposing)
@@ -252,23 +257,38 @@ public class Class1 : TerrariaPlugin
             return;
         }
 
-        if (!Main.CreativeMenu.Enabled)
+        if (Main.GameMode != 3)
         {
             player.SendErrorMessage("This world is not in Journey Mode!");
             return;
         }
 
-        for (int itemId = 1; itemId < ItemID.Count; itemId++)
+        bool targetAll = args.Parameters.Count > 0 && args.Parameters[0].ToLower() == "all";
+
+        List<TSPlayer> targets = targetAll
+            ? TShock.Players.Where(p => p != null && p.Active && p.RealPlayer).ToList()
+            : new List<TSPlayer> { player };
+
+        var sacrificesCatalog = Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId;
+
+        foreach (TSPlayer target in targets)
         {
-            int maxNeeded = Terraria.GameContent.Creative.CreativeItemSacrificesCatalog.Instance.SacrificeCountNeededByItemId[itemId];
-            if (maxNeeded > 0)
+            for (int itemId = 1; itemId < ItemID.Count; itemId++)
             {
-                player.TPlayer.creativeTracker.ItemSacrifices.RegisterItemSacrifice(itemId, maxNeeded);
+                // Use TryGetValue to safely check if the item can be researched
+                if (sacrificesCatalog.TryGetValue(itemId, out int maxNeeded) && maxNeeded > 0)
+                {
+                    target.TPlayer.creativeTracker.ItemSacrifices.RegisterItemSacrifice(itemId, maxNeeded);
+                }
             }
+            TSPlayer.All.SendData(PacketTypes.PlayerInfo, "", target.Index);
+            target.SendSuccessMessage("All Journey Mode items have been unlocked for you!");
         }
 
-        TSPlayer.All.SendData(PacketTypes.PlayerInfo, "", player.Index);
-        player.SendSuccessMessage("Successfully researched all items in Journey Mode!");
+        if (targetAll)
+        {
+            player.SendSuccessMessage("Unlocked all Journey Mode research for every online player!");
+        }
     }
 
     private void Pos1Command(CommandArgs args)
@@ -276,7 +296,6 @@ public class Class1 : TerrariaPlugin
         TSPlayer player = args.Player;
         if (!player.RealPlayer) return;
 
-        // Grab the player's current tile coordinates
         _pos1[player.Index] = new Point(player.TileX, player.TileY);
         player.SendSuccessMessage($"Position 1 set to: ({player.TileX}, {player.TileY})");
     }
@@ -286,7 +305,6 @@ public class Class1 : TerrariaPlugin
         TSPlayer player = args.Player;
         if (!player.RealPlayer) return;
 
-        // Grab the player's current tile coordinates
         _pos2[player.Index] = new Point(player.TileX, player.TileY);
         player.SendSuccessMessage($"Position 2 set to: ({player.TileX}, {player.TileY})");
     }
@@ -346,7 +364,6 @@ public class Class1 : TerrariaPlugin
             }
         }
 
-        // Fix: SendTileSquare takes top-left X, top-left Y, and square size
         int squareSize = Math.Max(width, height);
         TSPlayer.All.SendTileSquare(minX, minY, squareSize);
         player.SendSuccessMessage($"Successfully filled {changed} blocks with tile ID {tileId}!");
