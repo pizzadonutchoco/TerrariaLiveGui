@@ -2,10 +2,12 @@
 
 	<PropertyGroup>
 		<OutputType>WinExe</OutputType>
-		<TargetFramework>net8.0-windows</TargetFramework>
+		<TargetFramework>net9.0-windows</TargetFramework>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<UseWPF>true</UseWPF>
+		<!-- Uncomment the line below if you add an app.ico file to your desktop project folder -->
+        <ApplicationIcon>app.ico</ApplicationIcon>
 	</PropertyGroup>
 
 </Project>
