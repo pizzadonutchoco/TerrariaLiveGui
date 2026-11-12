@@ -2,7 +2,7 @@
 using System.Data;
 using System.Windows;
 
-namespace TerrariaLiveGuiApp
+namespace TerrariaLiveGui
 {
     /// <summary>
     /// Interaction logic for App.xaml
