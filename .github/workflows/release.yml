@@ -31,7 +31,7 @@ jobs:
 
     - name: Build Desktop App (Self-Contained .exe)
       run: |
-        dotnet publish src/Desktop/TerrariaLiveGuiApp.csproj -c Release -p:PublishSingleFile=true --self-contained true -r win-x64 -o ./publish/desktop
+        dotnet publish src/Desktop/TerrariaLiveGui/TerrariaLiveGui.csproj -c Release -p:PublishSingleFile=true --self-contained true -r win-x64 -o ./publish/desktop
 
     - name: Build TShock Terraria Plugin
       run: |
@@ -52,7 +52,7 @@ jobs:
       with:
         files: |
           publish/mobile-final/TerrariaLiveGuiMobile.apk
-          publish/desktop/TerrariaLiveGuiApp.exe
+          publish/desktop/TerrariaLiveGui.exe
           publish/plugin-livegui/LiveGuiPlugin.dll
           publish/plugin-lgcmds/LGCmds.dll
       env:
