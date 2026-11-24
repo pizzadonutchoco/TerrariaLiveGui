@@ -31,7 +31,7 @@ jobs:
 
     - name: Build Desktop App (Self-Contained .exe)
       run: |
-        dotnet publish src/Desktop/TerrariaLiveGui/TerrariaLiveGui.csproj -c Release -p:PublishSingleFile=true --self-contained true -r win-x64 -o ./publish/desktop
+        dotnet publish src/Desktop/TerrariaLiveGui.csproj -c Release -p:PublishSingleFile=true --self-contained true -r win-x64 -o ./publish/desktop
 
     - name: Build TShock Terraria Plugin
       run: |

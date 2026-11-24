@@ -390,86 +390,9 @@ public class Class1 : TerrariaPlugin
         player.SendSuccessMessage($"[Batch {page}] Added {givenCount} items to your inventory. Research them, then type /research {page + 1} for the next batch!");
     }
 
-    private void OnGameUpdate(EventArgs args)
-    {
-        foreach (int playerIndex in _flyingPlayers)
-        {
-            TSPlayer player = TShock.Players[playerIndex];
-            if (player != null && player.Active && player.RealPlayer)
-            {
-                player.TPlayer.gravity = 0f;
-                player.TPlayer.fallStart = (int)(player.TPlayer.position.Y / 16.0);
-            }
-        }
-    }
+   
 
-    private void FlyCommand(CommandArgs args)
-    {
-        TSPlayer target = args.Player;
-        bool? explicitState = null;
-
-        // Check if parameters were passed (e.g., /fly PlayerName true)
-        if (args.Parameters.Count > 0)
-        {
-            string possiblePlayerName = args.Parameters[0];
-            // Try to find if the first parameter is a player
-            List<TSPlayer> found = TSPlayer.FindByNameOrID(possiblePlayerName);
-
-            if (found.Count == 1)
-            {
-                target = found[0];
-                if (args.Parameters.Count > 1 && bool.TryParse(args.Parameters[1], out bool parsedVal))
-                {
-                    explicitState = parsedVal;
-                }
-            }
-            else if (bool.TryParse(possiblePlayerName, out bool parsedValSelf))
-            {
-                // If they just typed /fly true (affecting self)
-                if (!args.Player.RealPlayer)
-                {
-                    args.Player.SendErrorMessage("Console must specify a player target.");
-                    return;
-                }
-                explicitState = parsedValSelf;
-            }
-            else
-            {
-                args.Player.SendErrorMessage("Player not found or invalid syntax. Usage: /fly [player] [true/false]");
-                return;
-            }
-        }
-        else
-        {
-            if (!args.Player.RealPlayer)
-            {
-                args.Player.SendErrorMessage("Console cannot use this command.");
-                return;
-            }
-        }
-
-        // Determine whether to enable or disable
-        bool enableFly = explicitState ?? !_flyingPlayers.Contains(target.Index);
-
-        if (enableFly)
-        {
-            _flyingPlayers.Add(target.Index);
-            target.SendSuccessMessage("Flight mode enabled.");
-            if (target.Index != args.Player.Index)
-            {
-                args.Player.SendSuccessMessage($"Enabled flight for {target.Name}.");
-            }
-        }
-        else
-        {
-            _flyingPlayers.Remove(target.Index);
-            target.SendSuccessMessage("Flight mode disabled.");
-            if (target.Index != args.Player.Index)
-            {
-                args.Player.SendSuccessMessage($"Disabled flight for {target.Name}.");
-            }
-        }
-    }
+        
 
     #endregion
 }
